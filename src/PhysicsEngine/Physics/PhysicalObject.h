@@ -2,7 +2,7 @@
 #pragma once
 
 enum int PhysicalState {
-    STATE_MOTION = 1; STATE_DYNAMIC = 2; STATE_LINEAR_REPOSE = 4; STATE_ANGULAR_REPOSE = 8;
+    STATE_MOTION = 1; STATE_DYNAMIC = 2; STATE_LINEAR_REPOSE = 4;
 };
 
 class PhysicalObject {
@@ -10,9 +10,7 @@ public:
     PhysicalObject(float mass, float friction, bool dynamic) {
         this->mass = mass;
         this->friction = friction;
-        this->linearMomemtum = 0f;
-        this->angularMomemtum = 0f;
-        states = 0x0 | STATE_LINEAR_REPOSE | STATE_ANGULAR_REPOSE;
+        states = 0x0 | STATE_LINEAR_REPOSE;
         if (dynamic) {
             states |= STATE_DYNAMIC;
         }
@@ -20,10 +18,15 @@ public:
 
     ~PhysicalObject() = default;
 
-private:
-    float mass;
-    float friction;
-    float linearMomemtum;
-    float angularMomemtum;
     int states;
+    float friction;
+    float damping;
+    float mass;
+    float inverseMass;
+    Vector3 position;
+    Vector3 prevPosition;
+    Vector3 velocity;
+    Vector3 forces;
+private:
+
 };
