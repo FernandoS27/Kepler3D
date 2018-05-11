@@ -1,22 +1,31 @@
 #pragma once
 
-class Requirement
-{
+#include "Types/Types.h"
+
+class Requirement {
 public:
-  static const Requirement None;
+    static const Requirement None;
 
-  bool operator== (const Requirement & other);
+    bool operator==(const Requirement& other);
 
-  operator  int () const { return i; }
+    operator int() const {
+        return i;
+    }
+    operator u32() const {
+        return i;
+    }
 
-  explicit operator int*() const { return nullptr; }
+    explicit operator int*() const {
+        return nullptr;
+    }
+
+    explicit operator bool() const {
+        return (i != Requirement::None.i);
+    }
+
 
 protected:
-  Requirement ():i (maxI++)
-  {
-  }
-  const int i;
-  static int maxI;
+    Requirement() : i(maxI++) {}
+    const u32 i;
+    static u32 maxI;
 };
-
-const Requirement Requirement::None;

@@ -83,28 +83,10 @@ else()
     endif()
 endif()
 
-# Arch detection
-include(DetectArchitecture)
-if (MSVC)
-    detect_architecture("_M_AMD64" x86_64)
-    detect_architecture("_M_IX86" x86)
-    detect_architecture("_M_ARM" ARM)
-else()
-    detect_architecture("__x86_64__" x86_64)
-    detect_architecture("__i386__" x86)
-    detect_architecture("__arm__" ARM)
-endif()
-if (NOT DEFINED ARCHITECTURE)
-    set(ARCHITECTURE "GENERIC")
-    set(ARCHITECTURE_GENERIC 1)
-    add_definitions(-DARCHITECTURE_GENERIC=1)
-endif()
-message(STATUS "Target architecture: ${ARCHITECTURE}")
-
 # Enable unit-testing.
 enable_testing(true)
 
-if (KEPLER3d_TESTS)
+if (KEPLER3D_TESTS)
   # add catch2 to the include list
   include_directories(externals/catch2)
 endif()

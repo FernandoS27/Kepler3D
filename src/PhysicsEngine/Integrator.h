@@ -16,7 +16,7 @@ public:
     float c = obj->inverseMass * dt2;
     obj->prevPosition = obj->position;
     obj->position += obj->velocity*timePaced + 0.5* obj->forces * c;
-    obj->velocity += obj->forces * c * obj->damping;
+    obj->velocity += obj->forces * c;
   }
 
   void execute() {

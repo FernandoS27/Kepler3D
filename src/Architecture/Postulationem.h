@@ -2,22 +2,23 @@
 
 #include <atomic>
 #include <vector>
+#include <unordered_set>
 
 #include "Architecture/Requirement.h"
+#include "Types/Types.h"
 
 class Postulationem {
 
 public:
-    static Postulationem& getInstance() {
-        static Postulationem instance;
-        return instance;
-    }
+    explicit Postulationem() : requirementVotes(64), activities(64) {}
 
     void reset();
-    void initActivity(Requirement req);
+
     void registerActivity(Requirement req);
     void registerActivities(Requirement req, u32 amount);
     void deregisterActivity(Requirement req);
+
+    bool hasActivity(Requirement req);
 
     bool fullfilled(Requirement req) const;
 
@@ -26,7 +27,8 @@ public:
     void operator=(Postulationem const&) = delete;
 
 private:
-    Postulationem() {}
-
     std::vector<std::atomic<u32>> requirementVotes;
-}
+    std::unordered_set<u32> activities;
+
+    void initActivity(Requirement req);
+};

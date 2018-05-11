@@ -4,15 +4,13 @@
 class CommandForceApplyer : public Command {
 
 public:
-  CommandForceApplyer(Engine *owner, uint32_t priority, Force* forces, u32 numForces, PhysicalObject* objects, u32 start, u32 end) :
-    Command(owner, priority) {
+  CommandForceApplyer(PhysicsEngine *owner, uint32_t priority, Force* forces, u32 numForces, PhysicalObject* objects, u32 start, u32 end) :
+    Command(owner, priority, {Dependency::None}, {Dependency::ApplyForces}) {
     this->forces = forces;
     this->numForces = numForces;
     this->objects = objects;
     this->start = start;
     this->end = end;
-    Postulationem& p = Postulationem::getInstance();
-    p.registerActivity(Dependency::ApplyForces);
   }
 
   void execute() {
@@ -26,8 +24,6 @@ public:
         if (tmp[index])
           forces[f].apply(arr[index]);
     }
-    Postulationem& p = Postulationem::getInstance();
-    p.deregisterActivity(Dependency::ApplyForces);
   }
 
 private:
@@ -35,3 +31,4 @@ private:
   u32 numForces;
   PhysicalObject* objects;
   u32 start, end;
+};

@@ -1,30 +1,34 @@
 #pragma once
 
+#include <list>
+#include <memory>
+
+#include "Architecture/Postulationem.h"
 #include "Architecture/Requirement.h"
+#include "Types/Types.h"
 
 class Engine;
 
 class Command {
 public:
-    Command(Engine* owner, uint32_t priority, std::list<Requirement> needed = { Requirement::None }) {
-        this->owner = owner;
-        this->priority = priority;
-        this->needed = needed;
-    }
-    ~Command() = default;
+    explicit Command(Engine* owner, uint32_t priority, std::list<Requirement> reqs = {Requirement::None},
+            std::list<Requirement> subscriptions = {Requirement::None});
+    ~Command();
 
     virtual void execute() = 0;
+    bool ready();
+    bool operator>(Command const& rhs);
+    bool operator<(Command const& rhs);
 
-    bool ready() {
-        Postulationem& p = Postulationem::getInstance();
-        bool result = true;
-        for (n : needed)
-          result = result & p.fullfilled(needed);
-        return result;
-    }
-    u32 priority;
+    struct Compare {
+        bool operator()(std::unique_ptr<Command> const& c1, std::unique_ptr<Command> const& c2) {
+            return c1->priority < c2->priority;
+        }
+    };
 
 protected:
+    u32 priority;
     Engine* owner;
     std::list<Requirement> needed;
+    std::list<Requirement> subscriptions;
 };

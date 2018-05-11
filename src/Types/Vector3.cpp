@@ -1,5 +1,3 @@
-
-
 #include "Vector3.h"
 
 KEPLER_INLINE Vector3::Vector3(real x, real y, real z) {
@@ -9,7 +7,7 @@ KEPLER_INLINE Vector3::Vector3(real x, real y, real z) {
 }
 
 KEPLER_INLINE Vector3::Vector3() {
-    Vector3f(0f, 0f, 0f);
+    Vector3(0.f, 0.f, 0.f);
 }
 
 KEPLER_INLINE real Vector3::x() const {
@@ -32,6 +30,7 @@ KEPLER_VECCALL KEPLER_HINT_INLINE Vector3& Vector3::operator+=(const Vector3& v2
     this->base[0] = this->base[0] + v2.base[0];
     this->base[1] = this->base[1] + v2.base[1];
     this->base[2] = this->base[2] + v2.base[2];
+    return *this;
 }
 KEPLER_VECCALL KEPLER_HINT_INLINE Vector3 Vector3::operator-(const Vector3& v2) const {
     Vector3 v;
@@ -44,6 +43,7 @@ KEPLER_VECCALL KEPLER_HINT_INLINE Vector3& Vector3::operator-=(const Vector3& v2
     this->base[0] = this->base[0] - v2.base[0];
     this->base[1] = this->base[1] - v2.base[1];
     this->base[2] = this->base[2] - v2.base[2];
+    return *this;
 }
 KEPLER_VECCALL KEPLER_HINT_INLINE Vector3 Vector3::operator*(const Vector3& v2) const {
     Vector3 v;
@@ -56,6 +56,7 @@ KEPLER_VECCALL KEPLER_HINT_INLINE Vector3& Vector3::operator*=(const Vector3& v2
     this->base[0] = this->base[0] * v2.base[0];
     this->base[1] = this->base[1] * v2.base[1];
     this->base[2] = this->base[2] * v2.base[2];
+    return *this;
 }
 KEPLER_VECCALL KEPLER_HINT_INLINE Vector3 Vector3::operator*(real s) const {
     Vector3 v;
@@ -75,11 +76,13 @@ KEPLER_VECCALL KEPLER_HINT_INLINE Vector3& Vector3::operator*=(real s) {
     this->base[0] = this->base[0] * s;
     this->base[1] = this->base[1] * s;
     this->base[2] = this->base[2] * s;
+    return *this;
 }
 KEPLER_VECCALL KEPLER_HINT_INLINE Vector3& Vector3::operator*=(int s) {
     this->base[0] = this->base[0] * (real)s;
     this->base[1] = this->base[1] * (real)s;
     this->base[2] = this->base[2] * (real)s;
+    return *this;
 }
 KEPLER_VECCALL KEPLER_HINT_INLINE bool Vector3::operator==(const Vector3& v2) const {
     bool b = true;

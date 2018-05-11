@@ -1,8 +1,8 @@
 #pragma once
 
-#include "Definitions.h"
-#include "Real.h"
-#include "Vector3.h"
+#include "Types/Definitions.h"
+#include "Types/Real.h"
+#include "Types/Vector3.h"
 
 class Matrix3 {
 protected:
