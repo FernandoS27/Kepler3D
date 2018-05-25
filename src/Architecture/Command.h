@@ -7,6 +7,8 @@
 #include "Architecture/Requirement.h"
 #include "Types/Types.h"
 
+namespace Kepler3D {
+
 class Engine;
 
 class Command {
@@ -32,3 +34,5 @@ protected:
     std::list<Requirement> needed;
     std::list<Requirement> subscriptions;
 };
+
+} // Kepler3D

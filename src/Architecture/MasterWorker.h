@@ -2,6 +2,8 @@
 
 #include "Architecture/Worker.h"
 
+namespace Kepler3D {
+
 class MasterWorker : public Worker {
 
 public:
@@ -9,3 +11,5 @@ public:
     ~MasterWorker() = default;
     void run();
 };
+
+} // Kepler3D

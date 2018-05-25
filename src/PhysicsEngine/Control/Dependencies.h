@@ -1,4 +1,8 @@
+#pragma once
+
 #include "Architecture/Architecture.h"
+
+namespace Kepler3D {
 
 class Dependency : public Requirement {
 public:
@@ -10,3 +14,5 @@ public:
 const Dependency Dependency::ApplyForces;
 const Dependency Dependency::CollissionsChecked;
 const Dependency Dependency::CollissionsSolved;
+
+} // Kepler3D

@@ -1,103 +1,170 @@
-#include "Vector3.h"
+#include <cstring>
+#include "Types/Vector3.h"
+#include "Types/Vector4.h"
 
-KEPLER_INLINE Vector3::Vector3(real x, real y, real z) {
+#pragma GCC push_options
+#pragma GCC optimize("-ftree-vectorize")
+
+namespace Kepler3D {
+
+Vector3::Vector3(real x, real y, real z) {
     this->base[0] = x;
     this->base[1] = y;
     this->base[2] = z;
+    this->base[3] = 0.f;
 }
 
-KEPLER_INLINE Vector3::Vector3() {
-    Vector3(0.f, 0.f, 0.f);
+Vector3::Vector3() {
+    const float v[] = {0.f, 0.f, 0.f, 0.f};
+    std::memcpy(base, v, sizeof(real) * 4);
 }
 
-KEPLER_INLINE real Vector3::x() const {
-    return base[0];
+Vector3::Vector3(real newBase[4]) {
+    std::memcpy(base, newBase, sizeof(real) * 4);
 }
-KEPLER_INLINE real Vector3::y() const {
-    return base[1];
+
+Vector3::Vector3(const Vector3& v) {
+    std::memcpy(base, v.base, sizeof(real) * 4);
 }
-KEPLER_INLINE real Vector3::z() const {
-    return base[2];
+
+Vector3::Vector3(const Vector4& v) {
+    std::memcpy(base, v.base, sizeof(real) * 4);
 }
-KEPLER_VECCALL KEPLER_HINT_INLINE Vector3 Vector3::operator+(const Vector3& v2) const {
+
+KEPLER_VECCALL Vector3 Vector3::operator+(const Vector3& v2) const {
     Vector3 v;
-    v.base[0] = this->base[0] + v2.base[0];
-    v.base[1] = this->base[1] + v2.base[1];
-    v.base[2] = this->base[2] + v2.base[2];
+    for (u32 i = 0; i != 4; i++)
+        v.base[i] = this->base[i] + v2.base[i];
     return v;
 }
-KEPLER_VECCALL KEPLER_HINT_INLINE Vector3& Vector3::operator+=(const Vector3& v2) {
-    this->base[0] = this->base[0] + v2.base[0];
-    this->base[1] = this->base[1] + v2.base[1];
-    this->base[2] = this->base[2] + v2.base[2];
+
+KEPLER_VECCALL Vector3& Vector3::operator+=(const Vector3& v2) {
+    for (u32 i = 0; i != 4; i++)
+        this->base[i] = this->base[i] + v2.base[i];
     return *this;
 }
-KEPLER_VECCALL KEPLER_HINT_INLINE Vector3 Vector3::operator-(const Vector3& v2) const {
+
+KEPLER_VECCALL Vector3 Vector3::operator-(const Vector3& v2) const {
     Vector3 v;
-    v.base[0] = this->base[0] - v2.base[0];
-    v.base[1] = this->base[1] - v2.base[1];
-    v.base[2] = this->base[2] - v2.base[2];
+    for (u32 i = 0; i != 4; i++)
+        v.base[i] = this->base[i] - v2.base[i];
     return v;
 }
-KEPLER_VECCALL KEPLER_HINT_INLINE Vector3& Vector3::operator-=(const Vector3& v2) {
-    this->base[0] = this->base[0] - v2.base[0];
-    this->base[1] = this->base[1] - v2.base[1];
-    this->base[2] = this->base[2] - v2.base[2];
-    return *this;
-}
-KEPLER_VECCALL KEPLER_HINT_INLINE Vector3 Vector3::operator*(const Vector3& v2) const {
+
+KEPLER_VECCALL Vector3 Vector3::operator-() const {
     Vector3 v;
-    v.base[0] = this->base[0] * v2.base[0];
-    v.base[1] = this->base[1] * v2.base[1];
-    v.base[2] = this->base[2] * v2.base[2];
+    for (u32 i = 0; i != 4; i++)
+        v.base[i] = -this->base[i];
     return v;
 }
-KEPLER_VECCALL KEPLER_HINT_INLINE Vector3& Vector3::operator*=(const Vector3& v2) {
-    this->base[0] = this->base[0] * v2.base[0];
-    this->base[1] = this->base[1] * v2.base[1];
-    this->base[2] = this->base[2] * v2.base[2];
+
+KEPLER_VECCALL Vector3& Vector3::operator-=(const Vector3& v2) {
+    for (u32 i = 0; i != 4; i++)
+        this->base[i] = this->base[i] - v2.base[i];
     return *this;
 }
-KEPLER_VECCALL KEPLER_HINT_INLINE Vector3 Vector3::operator*(real s) const {
+
+KEPLER_VECCALL Vector3 Vector3::operator*(const Vector3& v2) const {
     Vector3 v;
-    v.base[0] = this->base[0] * s;
-    v.base[1] = this->base[1] * s;
-    v.base[2] = this->base[2] * s;
+    for (u32 i = 0; i != 4; i++)
+        v.base[i] = this->base[i] * v2.base[i];
     return v;
 }
-KEPLER_VECCALL KEPLER_HINT_INLINE Vector3 Vector3::operator*(int s) const {
+
+KEPLER_VECCALL Vector3& Vector3::operator*=(const Vector3& v2) {
+    for (u32 i = 0; i != 4; i++)
+        this->base[i] = this->base[i] * v2.base[i];
+    return *this;
+}
+
+KEPLER_VECCALL Vector3 Vector3::operator*(real s) const {
     Vector3 v;
-    v.base[0] = this->base[0] * (real)s;
-    v.base[1] = this->base[1] * (real)s;
-    v.base[2] = this->base[2] * (real)s;
+    for (u32 i = 0; i != 4; i++)
+        v.base[i] = this->base[i] * s;
     return v;
 }
-KEPLER_VECCALL KEPLER_HINT_INLINE Vector3& Vector3::operator*=(real s) {
-    this->base[0] = this->base[0] * s;
-    this->base[1] = this->base[1] * s;
-    this->base[2] = this->base[2] * s;
+
+KEPLER_VECCALL Vector3 Vector3::operator*(int s) const {
+    Vector3 v;
+    for (u32 i = 0; i != 4; i++)
+        v.base[i] = this->base[i] * (real)s;
+    return v;
+}
+
+KEPLER_VECCALL Vector3& Vector3::operator*=(real s) {
+    for (u32 i = 0; i != 4; i++)
+        this->base[i] = this->base[i] * s;
     return *this;
 }
-KEPLER_VECCALL KEPLER_HINT_INLINE Vector3& Vector3::operator*=(int s) {
-    this->base[0] = this->base[0] * (real)s;
-    this->base[1] = this->base[1] * (real)s;
-    this->base[2] = this->base[2] * (real)s;
+
+KEPLER_VECCALL Vector3& Vector3::operator*=(int s) {
+    for (u32 i = 0; i != 4; i++)
+        this->base[i] = this->base[i] * (real)s;
     return *this;
 }
-KEPLER_VECCALL KEPLER_HINT_INLINE bool Vector3::operator==(const Vector3& v2) const {
+
+KEPLER_VECCALL bool Vector3::operator==(const Vector3& v2) const {
     bool b = true;
-    b = b & (this->base[0] == v2.base[0]);
-    b = b & (this->base[1] == v2.base[1]);
-    b = b & (this->base[2] == v2.base[2]);
+    for (u32 i = 0; i != 4; i++)
+        b = b & (this->base[i] == v2.base[i]);
     return b;
 }
-KEPLER_VECCALL KEPLER_HINT_INLINE bool Vector3::operator!=(const Vector3& v2) const {
+
+KEPLER_VECCALL bool Vector3::operator!=(const Vector3& v2) const {
     return !((*this) == v2);
 }
-KEPLER_VECCALL KEPLER_HINT_INLINE real Vector3::dot(const Vector3& v2) const {
-    Vector3 v = (*this) * v2;
-    return v.base[0] + v.base[1] + v.base[2];
+
+KEPLER_VECCALL Vector3& Vector3::operator=(const Vector3& other) {
+    std::memcpy(base, other.base, sizeof(real) * 4);
+    return *this;
 }
+
+KEPLER_VECCALL bool Vector3::similar(const Vector3& v2) {
+    bool b = true;
+    for (u32 i = 0; i != 3; i++)
+        b = b & Math::AreSimilar(this->base[i],v2.base[i]);
+    return b;
+}
+
+KEPLER_VECCALL real Vector3::dot(const Vector3& v2) const {
+    Vector3 v = (*this) * v2;
+    real sum = 0.f;
+    for (u32 i = 0; i != 4; i++)
+        sum += v.base[i];
+    return sum;
+}
+
+
+#if defined(__GNUC__) && !defined(__clang__)
+// Optimized cross product on gcc, sadly clang messes up with shuffles.
+// Should generate adecuate SIMD assembly on both x86-64 and ARM64
+KEPLER_VECCALL Vector3 Vector3::cross(const Vector3& v2) const {
+    Vector3 a_yzx;
+    a_yzx.base[0] = base[1];
+    a_yzx.base[1] = base[2];
+    a_yzx.base[2] = base[0];
+    a_yzx.base[3] = base[3];
+    Vector3 b_yzx;
+    b_yzx.base[0] = v2.base[1];
+    b_yzx.base[1] = v2.base[2];
+    b_yzx.base[2] = v2.base[0];
+    b_yzx.base[3] = v2.base[3];
+    Vector3 m1, m2;
+    for (unsigned int i = 0; i < 4; i++)
+        m1.base[i] = base[i] * b_yzx.base[i];
+    for (unsigned int i = 0; i < 4; i++)
+        m2.base[i] = v2.base[i] * a_yzx.base[i];
+    Vector3 s;
+    for (unsigned int i = 0; i < 4; i++)
+        s.base[i] = m1.base[i] - m2.base[i];
+    Vector3 result;
+    result.base[0] = s.base[1];
+    result.base[1] = s.base[2];
+    result.base[2] = s.base[0];
+    result.base[3] = s.base[3];
+    return result;
+}
+#else
 KEPLER_VECCALL Vector3 Vector3::cross(const Vector3& v2) const {
     Vector3 v;
     v.base[0] = this->y() * v2.z() - this->z() * v2.y();
@@ -105,42 +172,63 @@ KEPLER_VECCALL Vector3 Vector3::cross(const Vector3& v2) const {
     v.base[2] = this->x() * v2.y() - this->y() * v2.x();
     return v;
 }
-KEPLER_INLINE real Vector3::lengthSquared() const {
+#endif
+
+KEPLER_VECCALL void Vector3::swap(Vector3& v2) {
+    Vector3 tmp;
+    std::memcpy(tmp.base, base, sizeof(real) * 4);
+    std::memcpy(base, v2.base, sizeof(real) * 4);
+    std::memcpy(v2.base, tmp.base, sizeof(real) * 4);
+}
+
+real Vector3::lengthSquared() const {
     return this->dot((*this));
 }
-KEPLER_HINT_INLINE real Vector3::length() const {
+
+real Vector3::length() const {
     return Math::SquareRoot(this->lengthSquared());
 }
+
+real Vector3::angleBetween(const Vector3& v2) {
+    const real dividend = Math::SquareRoot(this->lengthSquared() * v2.lengthSquared());
+    return Math::Acos(this->dot(v2) / dividend);
+}
+
 KEPLER_VECCALL Vector3 Vector3::normal() const {
-    real length = this->length();
+    const real length = this->length();
     Vector3 v = (*this);
     return v * (real(1.f) / length);
 }
+
 KEPLER_VECCALL void Vector3::normalize() {
-    real length = this->length();
-    this->base[0] = this->base[0] / length;
-    this->base[1] = this->base[1] / length;
-    this->base[2] = this->base[2] / length;
+    const real length = this->length();
+    for (u32 i = 0; i != 4; i++)
+        this->base[i] = this->base[i] / length;
 }
+
 KEPLER_VECCALL void Vector3::project(const Vector3& v2) {
     Vector3 v1 = v2.normal();
-    real length = this->dot(v2);
-    this->base[0] = v1.base[0] * length;
-    this->base[1] = v1.base[1] * length;
-    this->base[2] = v1.base[2] * length;
+    const real length = this->dot(v2);
+    for (u32 i = 0; i != 4; i++)
+        this->base[i] = v1.base[i] * length;
 }
+
 KEPLER_VECCALL Vector3 Vector3::projection(const Vector3& v2) const {
-    Vector3 v1 = v2.normal();
-    real l = this->dot(v2);
-    Vector3 result;
-    result.base[0] = v1.base[0] * l;
-    result.base[1] = v1.base[1] * l;
-    result.base[2] = v1.base[2] * l;
-    return result;
+    return v2.normal() * this->dot(v2);
 }
+
 KEPLER_VECCALL Vector3 Vector3::reflect(const Vector3& planeCenter, const Vector3& planeNormal) {
     Vector3 v = (*this) - planeCenter;
     Vector3 w = v.projection(planeNormal) * 2;
     w -= v;
     return w;
 }
+
+std::ostream& operator<<(std::ostream& os, const Vector3& v) {
+    os << "[ " << v.x() << ", " << v.y() << ", " << v.z() << " ]";
+    return os;
+}
+
+} // Kepler3D
+
+#pragma GCC pop_options

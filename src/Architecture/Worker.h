@@ -8,6 +8,8 @@
 #include "Common/ThreadUtils.h"
 #include "Types/Types.h"
 
+namespace Kepler3D {
+
 class Scheduler;
 
 class Worker {
@@ -40,3 +42,5 @@ protected:
     void processPendingCommands();
     bool processCommands();
 };
+
+} // Kepler3D

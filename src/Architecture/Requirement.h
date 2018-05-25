@@ -2,6 +2,8 @@
 
 #include "Types/Types.h"
 
+namespace Kepler3D {
+
 class Requirement {
 public:
     static const Requirement None;
@@ -29,3 +31,5 @@ protected:
     const u32 i;
     static u32 maxI;
 };
+
+} // Kepler3D

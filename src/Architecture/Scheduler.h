@@ -8,6 +8,8 @@
 #include "Architecture/Worker.h"
 #include "Types/Types.h"
 
+namespace Kepler3D {
+
 class Command;
 
 class Scheduler {
@@ -45,3 +47,5 @@ protected:
     bool canStop() const;
     void stop();
 };
+
+} // Kepler3D

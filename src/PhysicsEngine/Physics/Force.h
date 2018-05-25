@@ -1,3 +1,6 @@
+#pragma once
+
+namespace Kepler3D {
 
 class Force {
 public:
@@ -7,3 +10,5 @@ public:
   virtual void apply(PhysicalObject& obj) = 0;
   virtual void apply(PhysicalObject* objects, u32 numObjects) = 0;
 }
+
+} // Kepler3D

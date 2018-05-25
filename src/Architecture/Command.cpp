@@ -1,6 +1,8 @@
 #include "Architecture/Command.h"
 #include "Architecture/Engine.h"
 
+namespace Kepler3D {
+
 Command::Command(Engine* owner, uint32_t priority, std::list<Requirement> reqs,
         std::list<Requirement> subscriptions) {
     this->owner = owner;
@@ -37,3 +39,5 @@ bool Command::operator>(Command const& rhs) {
 bool Command::operator<(Command const& rhs) {
     return priority < rhs.priority;
 }
+
+} // Kepler3D

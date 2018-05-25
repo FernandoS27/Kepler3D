@@ -3,6 +3,8 @@
 #include "Architecture/Scheduler.h"
 #include "Types/Types.h"
 
+namespace Kepler3D {
+
 class Engine {
 public:
     Engine() : scheduler(), requirementSystem() {
@@ -26,3 +28,5 @@ private:
     Scheduler scheduler;
     Postulationem requirementSystem;
 };
+
+} // Kepler3D

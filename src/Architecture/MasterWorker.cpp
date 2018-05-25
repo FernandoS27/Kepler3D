@@ -1,6 +1,8 @@
 #include "Architecture/MasterWorker.h"
 #include "Architecture/Scheduler.h"
 
+namespace Kepler3D {
+
 void MasterWorker::run() {
     while (!owner->idle()) {
         processPendingCommands();
@@ -10,3 +12,5 @@ void MasterWorker::run() {
         }
     }
 }
+
+} // Kepler3D

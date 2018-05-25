@@ -1,6 +1,8 @@
 
 #include "Architecture/Postulationem.h"
 
+namespace Kepler3D {
+
 void Postulationem::reset() {
     requirementVotes.clear();
     activities.clear();
@@ -42,3 +44,5 @@ bool Postulationem::fullfilled(Requirement req) const {
     u32 id = static_cast<u32>(req);
     return !req | (requirementVotes[id].load(std::memory_order_acquire) == 0);
 }
+
+} // Kepler3D

@@ -1,0 +1,95 @@
+#version 330 core
+
+layout(points) in;
+layout(triangle_strip, max_vertices = 256) out;
+
+uniform mat4 ProjectionMatrix;
+uniform mat4 ViewMatrix;
+uniform mat4 ModelMatrix;
+uniform mat4 ShapeMatrix;
+
+uniform float sphereRadius;
+
+#define PI 3.14159f
+#define HSEGMENTS 7
+#define VSEGMENTS 7
+
+void main()
+{
+
+  vec4 initialPosition = vec4((gl_in[0].gl_Position).xyz, 0.0f);
+  mat4 TransM = ProjectionMatrix * ViewMatrix * ModelMatrix * ShapeMatrix;
+
+  float deltaH = 2.0f * PI / HSEGMENTS;
+  float deltaV = PI / VSEGMENTS;
+
+  // Top
+
+  float alpha = 0.f;
+  for (int i = 0; i < HSEGMENTS; i++) {
+      gl_Position = TransM * (vec4(0.f, sphereRadius, 0.0, 1.0f) + initialPosition);
+      EmitVertex();
+
+      gl_Position = TransM * (vec4(sphereRadius*cos(alpha)*sin(deltaV), sphereRadius*cos(deltaV), sphereRadius*sin(alpha)*sin(deltaV), 1.0f) + initialPosition);
+      EmitVertex();
+
+      gl_Position = TransM * (vec4(sphereRadius*cos(alpha + deltaH)*sin(deltaV), sphereRadius*cos(deltaV), sphereRadius*sin(alpha + deltaH)*sin(deltaV), 1.0f) + initialPosition);
+      EmitVertex();
+
+      EndPrimitive();
+      alpha += deltaH;
+  }
+
+  // Middle
+
+  float beta = deltaV;
+  for (int i = 1; i < VSEGMENTS - 1; i++) {
+      alpha = 0.f;
+      for (int i = 0; i < HSEGMENTS; i++) {
+          gl_Position = TransM * (vec4(sphereRadius*cos(alpha)*sin(beta), sphereRadius*cos(beta), sphereRadius*sin(alpha)*sin(beta), 1.0f) + initialPosition);
+          EmitVertex();
+
+          gl_Position = TransM * (vec4(sphereRadius*cos(alpha)*sin(beta + deltaV), sphereRadius*cos(beta  + deltaV), sphereRadius*sin(alpha)*sin(beta  + deltaV), 1.0f) + initialPosition);
+          EmitVertex();
+
+          gl_Position = TransM * (vec4(sphereRadius*cos(alpha + deltaH)*sin(beta + deltaV), sphereRadius*cos(beta  + deltaV), sphereRadius*sin(alpha + deltaH)*sin(beta  + deltaV), 1.0f) + initialPosition);
+          EmitVertex();
+
+          EndPrimitive();
+
+          gl_Position = TransM * (vec4(sphereRadius*cos(alpha + deltaH)*sin(beta + deltaV), sphereRadius*cos(beta  + deltaV), sphereRadius*sin(alpha + deltaH)*sin(beta  + deltaV), 1.0f) + initialPosition);
+          EmitVertex();
+
+          gl_Position = TransM * (vec4(sphereRadius*cos(alpha + deltaH)*sin(beta), sphereRadius*cos(beta), sphereRadius*sin(alpha + deltaH)*sin(beta), 1.0f) + initialPosition);
+          EmitVertex();
+
+          gl_Position = TransM * (vec4(sphereRadius*cos(alpha)*sin(beta), sphereRadius*cos(beta), sphereRadius*sin(alpha)*sin(beta), 1.0f) + initialPosition);
+          EmitVertex();
+
+          EndPrimitive();
+
+          alpha += deltaH;
+      }
+      beta += deltaV;
+  }
+
+
+  // Bottom
+
+  alpha = 0.f;
+  for (int i = 0; i < HSEGMENTS; i++) {
+
+      gl_Position = TransM * (vec4(sphereRadius*cos(alpha)*sin(deltaV), -sphereRadius*cos(deltaV), sphereRadius*sin(alpha)*sin(deltaV), 1.0f) + initialPosition);
+      EmitVertex();
+
+      gl_Position = TransM * (vec4(sphereRadius*cos(alpha + deltaH)*sin(deltaV), -sphereRadius*cos(deltaV), sphereRadius*sin(alpha + deltaH)*sin(deltaV), 1.0f) + initialPosition);
+      EmitVertex();
+
+      gl_Position = TransM * (vec4(0.f, -sphereRadius, 0.0, 1.0f) + initialPosition);
+      EmitVertex();
+
+      EndPrimitive();
+      alpha += deltaH;
+  }
+
+}

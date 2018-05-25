@@ -7,6 +7,8 @@
 #include "Architecture/Requirement.h"
 #include "Types/Types.h"
 
+namespace Kepler3D {
+
 class Postulationem {
 
 public:
@@ -32,3 +34,5 @@ private:
 
     void initActivity(Requirement req);
 };
+
+} // Kepler3D

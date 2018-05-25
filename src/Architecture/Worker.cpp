@@ -1,6 +1,8 @@
 #include "Architecture/Scheduler.h"
 #include "Architecture/Worker.h"
 
+namespace Kepler3D {
+
 Worker::Worker(u32 genid, Scheduler* owner)
     : id(genid), outerWorkList(), rotationA(), rotationB(), queueGuard() {
     this->owner = owner;
@@ -67,3 +69,5 @@ bool Worker::processCommands() {
         queueGuard.unlock();
     return result;
 }
+
+} // Kepler3D

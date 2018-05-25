@@ -1,6 +1,8 @@
 
 #include "Architecture/Scheduler.h"
 
+namespace Kepler3D {
+
 Scheduler::Scheduler() {
     running.store(false, std::memory_order_release);
     ended.store(false, std::memory_order_release);
@@ -72,3 +74,5 @@ u32 Scheduler::pickWorker() {
     }
     return worker;
 }
+
+} // Kepler3D

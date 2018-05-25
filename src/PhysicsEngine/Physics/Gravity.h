@@ -1,3 +1,6 @@
+#pragma once
+
+namespace Kepler3D {
 
 class Gravity : public Force {
 
@@ -29,3 +32,5 @@ private:
   Vector3 force;
 
 }
+
+} // Kepler3D
