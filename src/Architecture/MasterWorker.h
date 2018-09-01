@@ -7,9 +7,9 @@ namespace Kepler3D {
 class MasterWorker : public Worker {
 
 public:
-    MasterWorker(u32 genid, Scheduler* owner) : Worker(genid, owner) {};
+    MasterWorker(u32 genid, Scheduler* owner) : Worker(genid, owner){};
     ~MasterWorker() = default;
     void run();
 };
 
-} // Kepler3D
+} // namespace Kepler3D

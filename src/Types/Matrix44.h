@@ -1,15 +1,20 @@
 #pragma once
 
+#include <iostream>
 #include "Types/Definitions.h"
 #include "Types/Quaternion.h"
 #include "Types/Real.h"
 #include "Types/Vector3.h"
 #include "Types/Vector4.h"
-#include <iostream>
+
+class Matrix33;
 
 namespace Kepler3D {
 
 class Matrix44 {
+
+    friend class Matrix33;
+
 protected:
     alignas(16) real base[4][4];
 
@@ -34,8 +39,8 @@ public:
     KEPLER_VECCALL Matrix44& operator*=(const Matrix44& v2);
     KEPLER_VECCALL Matrix44 operator*(real s) const;
     KEPLER_VECCALL Matrix44 operator*(int s) const;
-    KEPLER_VECCALL Vector4 operator*(const Vector4& v);
-    KEPLER_VECCALL Vector3 operator*(const Vector3& v);
+    KEPLER_VECCALL Vector4 operator*(const Vector4& v) const;
+    KEPLER_VECCALL Vector3 operator*(const Vector3& v) const;
     KEPLER_VECCALL Matrix44& operator*=(real s);
     KEPLER_VECCALL Matrix44& operator*=(int s);
     KEPLER_VECCALL bool similar(const Matrix44& m2);
@@ -55,4 +60,4 @@ public:
     static Matrix44 identity();
 };
 
-} // Kepler3D
+} // namespace Kepler3D

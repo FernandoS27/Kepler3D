@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Shape.h"
+#include "PhysicsEngine/Shapes/Shape.h"
 
 namespace Kepler3D {
 
@@ -8,14 +8,18 @@ namespace Shapes {
 
 class Sphere : public Shape {
 public:
-    Sphere(const Vector3& pivot, const Quaternion& rot, const Vector3& scl, PhysicalObject* physObjId, real radius);
-    real getRadius() { return radius; }
+    Sphere(const Vector3& pivot, const Quaternion& rot, const Vector3& scl, real radius);
+    real getRadius() {
+        return radius;
+    }
     Vector3 support(const Vector3& direction);
+    real getVolume();
+    Matrix33 getInertiaTensor(real mass);
 
 private:
     real radius;
 };
 
-} // Shapes
+} // namespace Shapes
 
-} // Kepler3D
+} // namespace Kepler3D

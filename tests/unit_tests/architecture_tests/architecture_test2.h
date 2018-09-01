@@ -3,6 +3,7 @@
 #include <random>
 
 #include "Architecture/Architecture.h"
+#include "Common/ThreadUtils.h"
 
 namespace Architecture2 {
 
@@ -20,8 +21,8 @@ const Dependency Dependency::Section3;
 #pragma GCC push_options
 #pragma GCC optimize("O0")
 
-std::random_device rd;  //Will be used to obtain a seed for the random number engine
-std::mt19937 gen(rd()); //Standard mersenne_twister_engine seeded with rd()
+std::random_device rd;  // Will be used to obtain a seed for the random number engine
+std::mt19937 gen(rd()); // Standard mersenne_twister_engine seeded with rd()
 
 void randomWork() {
     std::uniform_int_distribution<> dis(5000, 100000);
@@ -38,7 +39,7 @@ class Command1;
 class Command2;
 class Command3;
 
-static SpinLock safeLock;
+Kepler3D::SpinLock safeLock;
 
 class Command1 : public Kepler3D::Command {
 public:
@@ -60,7 +61,8 @@ public:
 
 class Command2 : public Kepler3D::Command {
 public:
-    Command2(Kepler3D::Engine* owner, uint32_t priority, std::list<Kepler3D::u32>* orders, Kepler3D::u32 recursiveFactor)
+    Command2(Kepler3D::Engine* owner, uint32_t priority, std::list<Kepler3D::u32>* orders,
+             Kepler3D::u32 recursiveFactor)
         : Command(owner, priority, {Dependency::Section1}, {Dependency::Section2}) {
         this->orders = orders;
         this->recursiveFactor = recursiveFactor;
@@ -73,9 +75,9 @@ public:
         orders->push_back(2000 + recursiveFactor);
         safeLock.unlock();
         if (recursiveFactor > 1) {
-          Kepler3D::Scheduler* schedule = owner->getScheduler();
-          schedule->queue(std::make_unique<Command2>(owner,priority,orders, recursiveFactor / 2));
-          schedule->queue(std::make_unique<Command2>(owner,priority,orders, recursiveFactor / 2));
+            Kepler3D::Scheduler* schedule = owner->getScheduler();
+            schedule->queue<Command2>(owner, priority, orders, recursiveFactor / 2);
+            schedule->queue<Command2>(owner, priority, orders, recursiveFactor / 2);
         }
     }
 
@@ -124,17 +126,17 @@ TEST_CASE("Recursive Commands", "[Architecture]") {
     std::list<Kepler3D::u32>* results = new std::list<Kepler3D::u32>();
     Kepler3D::u32 work = 0;
     for (Kepler3D::u32 i = 0; i < c1; i++) {
-        schedule->queue(std::make_unique<Command1>(&mainEngine, 50, results));
+        schedule->queue<Command1>(&mainEngine, 50, results);
         work++;
     }
 
     for (Kepler3D::u32 i = 0; i < c2; i++) {
-        schedule->queue(std::make_unique<Command2>(&mainEngine, 50, results, 32));
-        work+= 32*2 - 1;
+        schedule->queue<Command2>(&mainEngine, 50, results, 32);
+        work += 32 * 2 - 1;
     }
 
     for (Kepler3D::u32 i = 0; i < c3; i++) {
-        schedule->queue(std::make_unique<Command3>(&mainEngine, 60, results));
+        schedule->queue<Command3>(&mainEngine, 60, results);
         work++;
     }
 
@@ -162,7 +164,7 @@ TEST_CASE("Recursive Commands", "[Architecture]") {
     REQUIRE(results->size() == work);
 
     delete results;
-    schedule->kill();
+    //schedule->kill();
 }
 
-} // namespace Architecture1
+} // namespace Architecture2

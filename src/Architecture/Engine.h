@@ -7,26 +7,25 @@ namespace Kepler3D {
 
 class Engine {
 public:
-    Engine() : scheduler(), requirementSystem() {
-    }
+    Engine(u32 cores = 0) : scheduler(cores), requirementSystem() {}
 
     Scheduler* getScheduler() {
         return &scheduler;
     }
 
     Postulationem* voteSystem() {
-      return &requirementSystem;
+        return &requirementSystem;
     }
 
-    virtual void start() {};
+    virtual void start(){};
 
     void end() {
-      requirementSystem.reset();
+        requirementSystem.reset();
     }
 
-private:
+protected:
     Scheduler scheduler;
     Postulationem requirementSystem;
 };
 
-} // Kepler3D
+} // namespace Kepler3D

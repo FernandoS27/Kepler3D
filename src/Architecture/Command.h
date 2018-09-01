@@ -13,8 +13,9 @@ class Engine;
 
 class Command {
 public:
-    explicit Command(Engine* owner, uint32_t priority, std::list<Requirement> reqs = {Requirement::None},
-            std::list<Requirement> subscriptions = {Requirement::None});
+    explicit Command(Engine* owner, uint32_t priority,
+                     std::list<Requirement> reqs = {Requirement::None},
+                     std::list<Requirement> subscriptions = {Requirement::None});
     ~Command();
 
     virtual void execute() = 0;
@@ -35,4 +36,4 @@ protected:
     std::list<Requirement> subscriptions;
 };
 
-} // Kepler3D
+} // namespace Kepler3D

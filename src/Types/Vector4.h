@@ -1,8 +1,8 @@
 #pragma once
 
+#include <iostream>
 #include "Types/Real.h"
 #include "Types/Vector3.h"
-#include <iostream>
 
 namespace Kepler3D {
 
@@ -10,8 +10,8 @@ class Matrix44;
 
 class Vector4 {
 
-friend class Vector3;
-friend class Matrix44;
+    friend class Vector3;
+    friend class Matrix44;
 
 protected:
     alignas(vector_align) real base[4];
@@ -39,6 +39,9 @@ public:
     }
     KEPLER_INLINE void setIndex(u32 index, real value) {
         base[index] = value;
+    }
+    KEPLER_INLINE real& operator[](u32 index) {
+        return base[index];
     }
     KEPLER_VECCALL Vector4 operator+(const Vector4& v2) const;
     KEPLER_VECCALL Vector4& operator+=(const Vector4& v2);
@@ -69,4 +72,4 @@ public:
     friend std::ostream& operator<<(std::ostream& os, const Vector4& v);
 };
 
-} // Kepler3D
+} // namespace Kepler3D

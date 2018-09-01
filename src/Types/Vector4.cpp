@@ -136,7 +136,7 @@ KEPLER_VECCALL Vector4& Vector4::operator=(const Vector4& other) {
 KEPLER_VECCALL bool Vector4::similar(const Vector4& v2) {
     bool b = true;
     for (u32 i = 0; i != 4; i++)
-        b = b & Math::AreSimilar(this->base[i],v2.base[i]);
+        b = b & Math::AreSimilar(this->base[i], v2.base[i]);
     return b;
 }
 
@@ -196,6 +196,6 @@ std::ostream& operator<<(std::ostream& os, const Vector4& v) {
     return os;
 }
 
-} // Kepler3D
+} // namespace Kepler3D
 
 #pragma GCC pop_options

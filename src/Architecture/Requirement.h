@@ -25,11 +25,10 @@ public:
         return (i != Requirement::None.i);
     }
 
-
 protected:
     Requirement() : i(maxI++) {}
     const u32 i;
     static u32 maxI;
 };
 
-} // Kepler3D
+} // namespace Kepler3D

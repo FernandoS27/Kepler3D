@@ -18,4 +18,4 @@ using s64 = std::int64_t;
 using f32 = float;
 using f64 = double;
 
-} // Kepler3D
+} // namespace Kepler3D

@@ -1,20 +1,11 @@
 #pragma once
 
+#include "Types/Types.h"
 #include <atomic>
+#include <memory>
+#include <vector>
 
-#if _MSC_VER
-#include <intrin.h>
-#if _M_AMD64
-#define __x86_64__ 1
-#endif
-#if _M_ARM64
-#define __aarch64__ 1
-#endif
-#else
-#if __x86_64__
-#include <xmmintrin.h>
-#endif
-#endif
+namespace Kepler3D {
 
 void thread_pause();
 
@@ -32,3 +23,17 @@ public:
 private:
     std::atomic_flag lck = ATOMIC_FLAG_INIT;
 };
+
+class IndexSpinLock
+{
+public:
+    IndexSpinLock(u32 amount);
+    void lock(u32 index);
+    void unlock(u32 index);
+    void reserve(u32 size);
+
+private:
+    std::vector<std::unique_ptr<std::atomic_flag>> lcks;
+};
+
+} // Kepler3D

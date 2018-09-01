@@ -92,7 +92,7 @@ KEPLER_VECCALL Matrix44 Matrix44::operator*(const Matrix44& v2) const {
     for (u32 i = 0; i < 4; i++)
         for (u32 j = 0; j < 4; j++)
             for (u32 k = 0; k < 4; k++) {
-                m.base[i][j] = base[i][k] * v2.base[k][j];
+                m.base[i][j] += base[i][k] * v2.base[k][j];
             }
     return m;
 }
@@ -124,7 +124,7 @@ KEPLER_VECCALL Matrix44 Matrix44::operator*(int s) const {
     return m;
 }
 
-KEPLER_VECCALL Vector4 Matrix44::operator*(const Vector4& v) {
+KEPLER_VECCALL Vector4 Matrix44::operator*(const Vector4& v) const {
     Vector4 v2;
     for (u32 i = 0; i < 4; i++) {
         real sum = 0.f;
@@ -136,7 +136,7 @@ KEPLER_VECCALL Vector4 Matrix44::operator*(const Vector4& v) {
     return v2;
 }
 
-KEPLER_VECCALL Vector3 Matrix44::operator*(const Vector3& v) {
+KEPLER_VECCALL Vector3 Matrix44::operator*(const Vector3& v) const {
     Vector3 v2;
     Vector3 v3 = v;
     v3.base[3] = 1.f;
@@ -349,6 +349,6 @@ Matrix44 Matrix44::identity() {
     return m;
 }
 
-} // Kepler3D
+} // namespace Kepler3D
 
 #pragma GCC pop_options

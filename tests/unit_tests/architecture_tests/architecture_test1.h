@@ -3,6 +3,7 @@
 #include <random>
 
 #include "Architecture/Architecture.h"
+#include "Common/ThreadUtils.h"
 
 namespace Architecture1 {
 
@@ -22,8 +23,8 @@ const Dependency Dependency::Section3;
 #pragma GCC push_options
 #pragma GCC optimize("O0")
 
-std::random_device rd;  //Will be used to obtain a seed for the random number engine
-std::mt19937 gen(rd()); //Standard mersenne_twister_engine seeded with rd()
+std::random_device rd;  // Will be used to obtain a seed for the random number engine
+std::mt19937 gen(rd()); // Standard mersenne_twister_engine seeded with rd()
 
 void randomWork() {
     std::uniform_int_distribution<> dis(5000, 100000);
@@ -42,7 +43,7 @@ class Command3;
 class Command4;
 class Command5;
 
-static SpinLock safeLock;
+Kepler3D::SpinLock safeLock;
 
 class Command1 : public Kepler3D::Command {
 public:
@@ -151,27 +152,27 @@ TEST_CASE("Diamond Schedule", "[Architecture]") {
     std::list<Kepler3D::u32>* results = new std::list<Kepler3D::u32>();
     Kepler3D::u32 work = 0;
     for (Kepler3D::u32 i = 0; i < c1; i++) {
-        schedule->queue(std::make_unique<Command1>(&mainEngine, 50, results));
+        schedule->queue<Command1>(&mainEngine, 50, results);
         work++;
     }
 
     for (Kepler3D::u32 i = 0; i < c2; i++) {
-        schedule->queue(std::make_unique<Command2>(&mainEngine, 50, results));
+        schedule->queue<Command2>(&mainEngine, 50, results);
         work++;
     }
 
     for (Kepler3D::u32 i = 0; i < c3; i++) {
-        schedule->queue(std::make_unique<Command3>(&mainEngine, 60, results));
+        schedule->queue<Command3>(&mainEngine, 60, results);
         work++;
     }
 
     for (Kepler3D::u32 i = 0; i < c4; i++) {
-        schedule->queue(std::make_unique<Command4>(&mainEngine, 40, results));
+        schedule->queue<Command4>(&mainEngine, 40, results);
         work++;
     }
 
     for (Kepler3D::u32 i = 0; i < c5; i++) {
-        schedule->queue(std::make_unique<Command5>(&mainEngine, 50, results));
+        schedule->queue<Command5>(&mainEngine, 50, results);
         work++;
     }
 
@@ -205,7 +206,7 @@ TEST_CASE("Diamond Schedule", "[Architecture]") {
     REQUIRE(results->size() == work);
 
     delete results;
-    schedule->kill();
+    //schedule->kill();
 }
 
 } // namespace Architecture1

@@ -1,8 +1,8 @@
 #pragma once
 
 #include <atomic>
-#include <vector>
 #include <unordered_set>
+#include <vector>
 
 #include "Architecture/Requirement.h"
 #include "Types/Types.h"
@@ -35,4 +35,4 @@ private:
     void initActivity(Requirement req);
 };
 
-} // Kepler3D
+} // namespace Kepler3D

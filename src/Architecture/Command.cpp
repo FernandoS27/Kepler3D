@@ -4,7 +4,7 @@
 namespace Kepler3D {
 
 Command::Command(Engine* owner, uint32_t priority, std::list<Requirement> reqs,
-        std::list<Requirement> subscriptions) {
+                 std::list<Requirement> subscriptions) {
     this->owner = owner;
     this->priority = priority;
     for (auto r : reqs)
@@ -40,4 +40,4 @@ bool Command::operator<(Command const& rhs) {
     return priority < rhs.priority;
 }
 
-} // Kepler3D
+} // namespace Kepler3D

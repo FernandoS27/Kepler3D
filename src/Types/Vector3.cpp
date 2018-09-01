@@ -84,6 +84,10 @@ KEPLER_VECCALL Vector3 Vector3::operator*(real s) const {
     return v;
 }
 
+KEPLER_VECCALL Vector3 operator*(real s, const Vector3 v) {
+    return v * s;
+}
+
 KEPLER_VECCALL Vector3 Vector3::operator*(int s) const {
     Vector3 v;
     for (u32 i = 0; i != 4; i++)
@@ -122,7 +126,7 @@ KEPLER_VECCALL Vector3& Vector3::operator=(const Vector3& other) {
 KEPLER_VECCALL bool Vector3::similar(const Vector3& v2) {
     bool b = true;
     for (u32 i = 0; i != 3; i++)
-        b = b & Math::AreSimilar(this->base[i],v2.base[i]);
+        b = b & Math::AreSimilar(this->base[i], v2.base[i]);
     return b;
 }
 
@@ -133,7 +137,6 @@ KEPLER_VECCALL real Vector3::dot(const Vector3& v2) const {
         sum += v.base[i];
     return sum;
 }
-
 
 #if defined(__GNUC__) && !defined(__clang__)
 // Optimized cross product on gcc, sadly clang messes up with shuffles.
@@ -174,6 +177,27 @@ KEPLER_VECCALL Vector3 Vector3::cross(const Vector3& v2) const {
 }
 #endif
 
+KEPLER_VECCALL Vector3 Vector3::min(const Vector3& v2) const {
+    Vector3 v;
+    for (u32 i = 0; i < 4; i++)
+        v.base[i] = Math::Min(base[i], v2.base[i]);
+    return v;
+}
+
+KEPLER_VECCALL Vector3 Vector3::max(const Vector3& v2) const {
+    Vector3 v;
+    for (u32 i = 0; i < 4; i++)
+        v.base[i] = Math::Max(base[i], v2.base[i]);
+    return v;
+}
+
+KEPLER_VECCALL Vector3 Vector3::abs() const {
+    Vector3 v;
+    for (u32 i = 0; i < 4; i++)
+        v.base[i] = Math::Abs(base[i]);
+    return v;
+}
+
 KEPLER_VECCALL void Vector3::swap(Vector3& v2) {
     Vector3 tmp;
     std::memcpy(tmp.base, base, sizeof(real) * 4);
@@ -192,6 +216,33 @@ real Vector3::length() const {
 real Vector3::angleBetween(const Vector3& v2) {
     const real dividend = Math::SquareRoot(this->lengthSquared() * v2.lengthSquared());
     return Math::Acos(this->dot(v2) / dividend);
+}
+
+// from: https://github.com/chandlerprall/GoblinPhysics/blob/master/src/classes/Math/Vector3.js
+KEPLER_VECCALL void Vector3::findOrthogonal(Vector3& v1, Vector3& v2) {
+    if (Math::Abs(this->z()) > 0.7071067811865476) {
+        // choose p in y-z plane
+        real a = -this->y() * this->y() + this->z() * this->z();
+        real k = 1.f / Math::SquareRoot(a);
+        v1[0] = 0.f;
+        v1[1] = -this->z() * k;
+        v1[2] = this->y() * k;
+        // set q = n x p
+        v2[0] = a * k;
+        v2[1] = -this->x() * v1.z();
+        v2[2] = this->x() * v1.y();
+    } else {
+        // choose p in x-y plane
+        real a = this->x() * this->x() + this->y() * this->y();
+        real k = 1 / Math::SquareRoot(a);
+        v1[0] = -this->y() * k;
+        v1[1] = this->x() * k;
+        v1[2] = 0.f;
+        // set q = n x p
+        v2[0] = -this->z() * v1.y();
+        v2[1] = this->z() * v1.x();
+        v2[2] = a * k;
+    }
 }
 
 KEPLER_VECCALL Vector3 Vector3::normal() const {
@@ -229,6 +280,6 @@ std::ostream& operator<<(std::ostream& os, const Vector3& v) {
     return os;
 }
 
-} // Kepler3D
+} // namespace Kepler3D
 
 #pragma GCC pop_options

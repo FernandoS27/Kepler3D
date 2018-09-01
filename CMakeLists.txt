@@ -13,6 +13,7 @@ endif()
 option(KEPLER3D_TESTS "Build tests" ${MASTER_PROJECT})
 option(KEPLER3D_WARNINGS_AS_ERRORS "Warnings as errors" ${MASTER_PROJECT})
 option(KEPLER3D_USE_FIXED_POINT "Use fixed points instead of floating points" OFF)
+option(KEPLER3D_DEBUG_BUILD "Build for debug" OFF)
 
 list(APPEND CMAKE_MODULE_PATH "${PROJECT_SOURCE_DIR}/CMakeModules")
 
@@ -21,11 +22,10 @@ include(CreateDirectoryGroups)
 #
 set (CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR})
 set (CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR})
-# como minimo vamos a usar el estandard C++14
-set(CMAKE_CXX_STANDARD 14)
+# como minimo vamos a usar el estandard C++17
+set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -static")
 
 set(CMAKE_WARN_DEPRECATED ON)
 
@@ -62,11 +62,20 @@ if (MSVC)
              /WX)
     endif()
 
+    if (KEPLER3D_DEBUG_BUILD)
+        list(APPEND KEPLER3D_CXX_FLAGS
+            /Od)
+    else()
+        list(APPEND KEPLER3D_CXX_FLAGS
+            /O2)
+    endif()
+
     if (CMAKE_VS_PLATFORM_TOOLSET MATCHES "LLVM-vs[0-9]+")
         list(APPEND KEPLER3D_CXX_FLAGS
              -Qunused-arguments
              -Wno-missing-braces)
     endif()
+
 else()
     set(KEPLER3D_CXX_FLAGS
         -Wall
@@ -81,6 +90,16 @@ else()
         list(APPEND KEPLER3D_CXX_FLAGS
              -Werror)
     endif()
+
+    if (KEPLER3D_DEBUG_BUILD)
+        list(APPEND KEPLER3D_CXX_FLAGS
+            -O0 -g)
+    else()
+        list(APPEND KEPLER3D_CXX_FLAGS
+        -O2 -msse4)
+    endif()
+
+
 endif()
 
 # Enable unit-testing.

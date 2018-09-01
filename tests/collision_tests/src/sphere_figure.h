@@ -10,18 +10,18 @@ class SphereFigure : public PhysicalFigure {
 public:
     float radius;
 
-    SphereFigure(float radius, const glm::vec3& position) :
-        PhysicalFigure() {
+    SphereFigure(Kepler3D::Material* material, float radius, const glm::vec3& position) :
+        PhysicalFigure(material) {
             this->radius = radius;
-            Kepler3D::Vector3 pos(position.x, position.y, position.z);
-            obj.position = Kepler3D::Vector3(0.0f, 0.0f, 0.0f);
-            obj.updateTransform();
+            Kepler3D::Vector3 posObj(position.x, position.y, position.z);
+            Kepler3D::Vector3 pos(0.f,0.f,0.f);
             //Vector3 pivot(0.f,0.f,0.f);
             Kepler3D::Quaternion rot(0.f, 0.f, 0.f, 1.f);
             Kepler3D::Vector3 scale(1.f,1.f,1.f);
-            shape = std::make_unique<Kepler3D::Shapes::Sphere>(pos, rot, scale, &obj, radius);
-            obj.shape = shape.get();
+            shape = std::make_unique<Kepler3D::Shapes::Sphere>(pos, rot, scale, radius);
             shader = std::make_unique<Shader>("shaders/VSShape.glsl", "shaders/PSInitial.glsl", "shaders/GSSphere.glsl");
+            buildObject();
+            obj.setPosition(posObj);
         }
 
     virtual void loadUniforms() {

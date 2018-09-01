@@ -106,24 +106,35 @@ KEPLER_VECCALL Vector3 Quaternion::rotate(const Vector3& v) const {
     return Vector3(r);
 }
 
-Quaternion Quaternion::fromEulerAngles(real pitch, real roll, real yaw)
-{
-	Quaternion q;
-        // Abbreviations for the various angular functions
-	real cy = Math::Cos(yaw * 0.5);
-	real sy = Math::Sin(yaw * 0.5);
-	real cr = Math::Cos(roll * 0.5);
-	real sr = Math::Sin(roll * 0.5);
-	real cp = Math::Cos(pitch * 0.5);
-	real sp = Math::Sin(pitch * 0.5);
-
-	q.base[3] = cy * cr * cp + sy * sr * sp;
-	q.base[0] = cy * sr * cp - sy * cr * sp;
-	q.base[1] = cy * cr * sp + sy * sr * cp;
-	q.base[2] = sy * cr * cp - cy * sr * sp;
-	return q;
+// From Millington, Ian. Game physics engine development. CRC Press, 2007.
+// page 190.
+void Quaternion::addScaledVector(const Vector3& vector, real scale) {
+    Quaternion q(vector.x() * scale, vector.y() * scale, vector.z() * scale, 0.f);
+    q *= *this;
+    base[0] += q.base[0] * ((real)0.5);
+    base[1] += q.base[1] * ((real)0.5);
+    base[2] += q.base[2] * ((real)0.5);
+    base[3] += q.base[3] * ((real)0.5);
+    normalize();
 }
 
-} // Kepler3D
+Quaternion Quaternion::fromEulerAngles(real pitch, real roll, real yaw) {
+    Quaternion q;
+    // Abbreviations for the various angular functions
+    real cy = Math::Cos(yaw * 0.5);
+    real sy = Math::Sin(yaw * 0.5);
+    real cr = Math::Cos(roll * 0.5);
+    real sr = Math::Sin(roll * 0.5);
+    real cp = Math::Cos(pitch * 0.5);
+    real sp = Math::Sin(pitch * 0.5);
+
+    q.base[3] = cy * cr * cp + sy * sr * sp;
+    q.base[0] = cy * sr * cp - sy * cr * sp;
+    q.base[1] = cy * cr * sp + sy * sr * cp;
+    q.base[2] = sy * cr * cp - cy * sr * sp;
+    return q;
+}
+
+} // namespace Kepler3D
 
 #pragma GCC pop_options

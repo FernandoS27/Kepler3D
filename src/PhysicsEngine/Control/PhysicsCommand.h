@@ -8,12 +8,12 @@ namespace Kepler3D {
 
 class PhysicsCommand : public Command {
 public:
-    PhysicsCommand(PhysicsEngine *owner, uint32_t priority, std::list<Dependency> reqs = {Dependency::None},
-            std::list<Dependency> subscriptions = {Dependency::None}) : Command(owner, priority, reqs, subscriptions) {
+    PhysicsCommand(PhysicsEngine *owner, uint32_t priority, std::list<Requirement> reqs = {Requirement::None},
+            std::list<Requirement> subscriptions = {Requirement::None}) : Command(owner, priority, reqs, subscriptions) {
               engine = owner;
             }
 protected:
     PhysicsEngine* engine;
-}
+};
 
 } // Kepler3D

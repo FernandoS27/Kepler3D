@@ -8,11 +8,20 @@ namespace Shapes {
 
 class Box : public Shape {
 public:
-    Box(const Vector3& pivot, const Quaternion& rot, const Vector3& scl, PhysicalObject* physObjId, real width, real length, real height);
-    real getLength() { return length; }
-    real getWidth() { return width; }
-    real getHeight() { return height; }
+    Box(const Vector3& pivot, const Quaternion& rot, const Vector3& scl, real width, real length,
+        real height);
+    real getLength() {
+        return length;
+    }
+    real getWidth() {
+        return width;
+    }
+    real getHeight() {
+        return height;
+    }
     Vector3 support(const Vector3& direction);
+    real getVolume();
+    Matrix33 getInertiaTensor(real mass);
 
 private:
     float length;
@@ -20,6 +29,6 @@ private:
     float height;
 };
 
-} // Shapes
+} // namespace Shapes
 
-} // Kepler3D
+} // namespace Kepler3D

@@ -3,17 +3,6 @@
 
 namespace Kepler3D {
 
-Scheduler::Scheduler() {
-    running.store(false, std::memory_order_release);
-    ended.store(false, std::memory_order_release);
-    cores = std::thread::hardware_concurrency();
-}
-
-Scheduler::Scheduler(u32 cores) {
-    running.store(false, std::memory_order_release);
-    ended.store(false, std::memory_order_release);
-    this->cores = cores;
-}
 
 void Scheduler::init() {
     running.store(false, std::memory_order_release);
@@ -23,6 +12,7 @@ void Scheduler::init() {
         workers.push_back(std::make_unique<Worker>(i, this));
         threads.push_back(
             std::make_unique<std::thread>([](Worker* w) { w->run(); }, workers[i].get()));
+        //threads.back()->detach();
     }
 }
 
@@ -57,9 +47,10 @@ void Scheduler::kill() {
     threads.clear();
 }
 
-void Scheduler::queue(std::unique_ptr<Command> cmd) {
-    u32 worker = pickWorker();
-    workers[worker]->queue(std::move(cmd));
+
+u32 Scheduler::dilluteWork(s32 min, s32 max, u32 workSize) {
+    u32 p = Math::Max(max, Math::Min(min, static_cast<s32>(Math::Log2(static_cast<real>(workSize / cores)))));
+    return 1 << p;
 }
 
 u32 Scheduler::pickWorker() {
@@ -75,4 +66,4 @@ u32 Scheduler::pickWorker() {
     return worker;
 }
 
-} // Kepler3D
+} // namespace Kepler3D

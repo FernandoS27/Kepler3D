@@ -1,10 +1,12 @@
 #pragma once
 
+#include <algorithm>
+#include <limits>
+#include <float.h>
+#include <math.h>
 #include "Types/BaseTypes.h"
 #include "Types/Definitions.h"
 #include "Types/FixedPoint.h"
-#include <math.h>
-#include <algorithm>
 
 namespace Kepler3D {
 
@@ -65,13 +67,19 @@ KEPLER_INLINE real Sign(real value) {
 
 namespace Math {
 
+const real Pi = 3.1415926535;
 const real Epsilon = 0.00001;
+const real MaxReal = (KEPLER_PRECISSION == 1) ? FLT_MAX : DBL_MAX;
+const real PositiveInfinity = (KEPLER_PRECISSION == 1) ? std::numeric_limits<float>::infinity()
+                                                       : std::numeric_limits<double>::infinity();
+const real NegativeInfinity = (KEPLER_PRECISSION == 1) ? -std::numeric_limits<float>::infinity()
+                                                       : -std::numeric_limits<double>::infinity();
 
 KEPLER_INLINE bool AreSimilar(real a, real b) {
-    return fabs(a - b) <= ( (fabs(a) < fabs(b) ? fabs(b) : fabs(a)) * Epsilon);
+    return fabs(a - b) <= ((fabs(a) < fabs(b) ? fabs(b) : fabs(a)) * Epsilon);
 }
 KEPLER_INLINE bool IsZero(real value) {
-  return std::abs(value) < Epsilon;
+    return std::abs(value) < Epsilon;
 }
 KEPLER_INLINE real Abs(real value) {
     return std::abs(value);
@@ -81,6 +89,9 @@ KEPLER_INLINE real Min(real value1, real value2) {
 }
 KEPLER_INLINE real Max(real value1, real value2) {
     return std::max(value1, value2);
+}
+KEPLER_INLINE real Null() {
+    return std::numeric_limits<float>::quiet_NaN();
 }
 KEPLER_INLINE real SquareRoot(real value) {
     return std::sqrt(value);
@@ -100,13 +111,19 @@ KEPLER_INLINE real Asin(real value) {
 KEPLER_INLINE real Sign(real value) {
     return value >= 0.f ? 1.f : -1.f;
 }
+
+KEPLER_INLINE real Log2(real value) {
+    return std::log2(value);
+}
+
+KEPLER_INLINE real Pow(real value, real power) {
+    return std::pow(value, power);
+}
+
 } // namespace Math
 
 #endif
 
-#define MAX_REAL_VAlUE 1
-#define MIN_REAL_VAlUE -0
-
 constexpr u32 vector_align = sizeof(real) * 4 * KEPLER_PRECISSION;
 
-} // Kepler3D
+} // namespace Kepler3D

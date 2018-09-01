@@ -3,6 +3,7 @@
 #include <random>
 
 #include "Architecture/Architecture.h"
+#include "Common/ThreadUtils.h"
 
 namespace Architecture3 {
 
@@ -24,8 +25,8 @@ const Dependency Dependency::Section5;
 #pragma GCC push_options
 #pragma GCC optimize("O0")
 
-std::random_device rd;  //Will be used to obtain a seed for the random number engine
-std::mt19937 gen(rd()); //Standard mersenne_twister_engine seeded with rd()
+std::random_device rd;  // Will be used to obtain a seed for the random number engine
+std::mt19937 gen(rd()); // Standard mersenne_twister_engine seeded with rd()
 
 void randomWork() {
     std::uniform_int_distribution<> dis(5000, 100000);
@@ -44,7 +45,7 @@ class Command3;
 class Command4;
 class Command5;
 
-static SpinLock safeLock;
+Kepler3D::SpinLock safeLock;
 
 class Command1 : public Kepler3D::Command {
 public:
@@ -178,32 +179,32 @@ TEST_CASE("Mixed Priority Test", "[Architecture]") {
     Kepler3D::u32 work = 0;
 
     for (Kepler3D::u32 i = 0; i < c2; i++) {
-        schedule->queue(std::make_unique<Command2>(&mainEngine, 10, results));
+        schedule->queue<Command2>(&mainEngine, 10, results);
         work++;
     }
 
     for (Kepler3D::u32 i = 0; i < c1; i++) {
-        schedule->queue(std::make_unique<Command1>(&mainEngine, 50, results));
+        schedule->queue<Command1>(&mainEngine, 50, results);
         work++;
     }
 
     for (Kepler3D::u32 i = 0; i < c3; i++) {
-        schedule->queue(std::make_unique<Command3>(&mainEngine, 50, results));
+        schedule->queue<Command3>(&mainEngine, 50, results);
         work++;
     }
 
     for (Kepler3D::u32 i = 0; i < c4; i++) {
-        schedule->queue(std::make_unique<Command4>(&mainEngine, 50, results));
+        schedule->queue<Command4>(&mainEngine, 50, results);
         work++;
     }
 
     for (Kepler3D::u32 i = 0; i < c5; i++) {
-        schedule->queue(std::make_unique<Command5>(&mainEngine, 50, results));
+        schedule->queue<Command5>(&mainEngine, 50, results);
         work++;
     }
 
     for (Kepler3D::u32 i = 0; i < c6; i++) {
-        schedule->queue(std::make_unique<Command6>(&mainEngine, 50, results));
+        schedule->queue<Command6>(&mainEngine, 50, results);
         work++;
     }
 
@@ -226,10 +227,8 @@ TEST_CASE("Mixed Priority Test", "[Architecture]") {
         fourseen = fourseen | (i == 4);
         fiveseen = fiveseen | (i == 5);
         sixseen = sixseen | (i == 6);
-        ordered = ordered & ((!threeseen) | (i != 1))
-          & ((!fourseen) | ((i != 1) & (i != 3)))
-          & ((!fiveseen) | ((i != 1) & (i != 3) & (i != 4)))
-          & ((!sixseen) | (i == 6));
+        ordered = ordered & ((!threeseen) | (i != 1)) & ((!fourseen) | ((i != 1) & (i != 3))) &
+                  ((!fiveseen) | ((i != 1) & (i != 3) & (i != 4))) & ((!sixseen) | (i == 6));
         std::cout << i << ", ";
     }
     std::cout << "}" << std::endl << std::endl;
@@ -244,7 +243,7 @@ TEST_CASE("Mixed Priority Test", "[Architecture]") {
     REQUIRE(results->size() == work);
 
     delete results;
-    schedule->kill();
+    //schedule->kill();
 }
 
 } // namespace Architecture3

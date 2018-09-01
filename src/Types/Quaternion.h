@@ -9,7 +9,7 @@ class Matrix44;
 
 class Quaternion : public Vector4 {
 
-friend class Matrix44;
+    friend class Matrix44;
 
 public:
     Quaternion();
@@ -28,8 +28,9 @@ public:
     KEPLER_VECCALL Quaternion conjugate() const;
     KEPLER_VECCALL Quaternion reciprocal() const;
     KEPLER_VECCALL Vector3 rotate(const Vector3& v) const;
+    KEPLER_VECCALL void addScaledVector(const Vector3& vector, real scale);
 
     static Quaternion fromEulerAngles(real pitch, real roll, real yaw);
 };
 
-} // Kepler3D
+} // namespace Kepler3D
