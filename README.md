@@ -1,48 +1,97 @@
 
 # Kepler3D
 
-**Kepler3D is a physics engine focused in accuracy and performance for games.**
+Kepler3D is an experimental 3D rigid-body physics engine prototype focused on physical realism and CPU efficiency.
 
-Kepler3D; a physics 3d engine based on the classical newton model of physics which models the linear and angular kinematics of rigid bodies in space. In contrast to other physical engines, Kepler3D focuses in 2 core aspects: Accuracy and Efficiency. Kepler3D follows the 3 main laws of newton dynamics: "Every object persists in its state of rest or uniform motion in a straight line unless it is compelled to change that state by forces impressed on it" "Force is equal to the change in momentum per change in time. For a constant mass, for equals mass times acceleration." "For every action there's an equal and opposite re-action."
+## Project Status
 
+This repository is an unreleased personal project that was never fully finished.
 
-Kepler3D follows the philosophy ODIP (Our Deal Is Physics) in which we only focus on the realism of our physics engine. This engine assumes only correct physical behavior, damping, warping and tunneling are not allowed. A change in the physics engine state can only occur through the application of a force, following the classical newton model of mechanics.
+- Development status: archived/inactive
+- Stability: research/prototype quality
+- API status: unstable and not production-ready
 
-How does Kepler3D differ from other libraries?
+The code is shared as a reference for architecture ideas, math/physics utilities, and collision/solver experiments.
 
+## Design Goals
 
-Kepler3D is named as an honor to the physician Johannes Kepler who discovered "Kepler's three laws of planetary motion" and are the basis of the classical gravity model.
+- Model linear and angular rigid-body dynamics using classical mechanics.
+- Keep simulation behavior physically motivated (no arcade-style damping hacks by default).
+- Support multiple primitive shapes and contact generation.
+- Organize simulation steps as explicit engine actions.
+- Scale simulation work across CPU cores through a master/worker architecture.
 
-## Objectives
-- Develop an engine which represents a realistic behavior of rigid bodies in space.
-- Model such engine to follow the laws of classical mechanics.
-- Model both linear and angular kinematics.
-- Provide an advanced collision system made up of basic 3d geometry shapes.
-- Provide advanced spatial search algorithms to speed up collision detection.
-- Optimize the engine to run in parallel in multiple CPU cores.
+## Current Scope
 
-## Demos
+Implemented components include:
 
-All demos will be found a different repository as this is the stand-alone library.
+- Math/types layer: vectors, matrices, quaternions, transforms, fixed-point abstractions.
+- Physics core: force integration, manifolds, constraints, and contact/friction constraint types.
+- Collision pipeline: broadphase/narrowphase structure and MPR-based collider implementation.
+- Shapes: sphere, box, capsule, cylinder, convex hull.
+- Engine architecture: scheduler, command/postulation model, worker orchestration.
+
+Known limitations:
+
+- Incomplete feature set and limited documentation.
+- Public API and module boundaries still reflect work-in-progress decisions.
+- Rendering demos/tests are experimental and intended for local validation.
 
 ## Building
 
-I heavily suggest building the library using CMake 3.6 or higher
+Kepler3D uses CMake (minimum 3.6) and C++17.
 
-## Contributing
-Contributions are welcome as far as they follow the next guidelines:
-- No shortcut physics. Kepler3D tries to give a physics explanation to all your objects in a virtual world. We believe in minimalism and avoid non-general representations. For this purpose we provide  subsystems (islands) and the ability to freeze antitunneling.
-- Bug fixes should be reported under issues with a way to reproduce the bug (a test code or a simple walkthrough).
-- All pull requests must stand to the coding conventions: (google coding with modified chromiun style).
-- Undefined behavior, exception handling and similar mechanisms are not allowed. Please use the language correctly.
+### Configure + Build (library only)
 
-### Documentation
-- User manual.
-- Doxygen document with code comments.
-- Active user forum.
+```bash
+cmake -S . -B out/build -DKEPLER3D_TESTS=OFF
+cmake --build out/build --config Release
+```
+
+### Configure + Build (with tests)
+
+```bash
+cmake -S . -B out/build-tests -DKEPLER3D_TESTS=ON
+cmake --build out/build-tests --config Release
+```
+
+### Run Tests
+
+From the build directory:
+
+```bash
+ctest --output-on-failure
+```
+
+If you use a multi-config generator (for example Visual Studio), run:
+
+```bash
+ctest -C Release --output-on-failure
+```
+
+## CMake Options
+
+- `KEPLER3D_TESTS`: Build tests (default ON for top-level builds).
+- `KEPLER3D_WARNINGS_AS_ERRORS`: Treat warnings as errors.
+- `KEPLER3D_USE_FIXED_POINT`: Declared CMake option for fixed-point mode (currently not fully wired through compile definitions).
+- `KEPLER3D_DEBUG_BUILD`: Use debug-oriented compile options.
+
+## Repository Layout
+
+- `src/`: engine source code.
+- `include/`: public include directory (currently minimal; `Kepler3D.h` is present as a placeholder).
+- `tests/`: unit tests and rendering/engine experiments.
+- `externals/`: vendored dependencies (for example Catch2).
+- `dependencies/`: test/demo support libraries.
+
+## Name
+
+The project is named in tribute to Johannes Kepler and his work on planetary motion.
 
 ## License
 
-Kepler3D has been under development by Fernando A. Sahmkow B. and uses the [zlib license](http://en.wikipedia.org/wiki/Zlib_License).
+Licensed under the zlib license. See `LICENSE`.
 
-Kepler3D was inspired heavily by Box2D() developed by Erin Catto. None of Kepler3D's codebase uses the original Box2D codebase. However, I highly recommend Erin's work and I thank him for designing a ODIP physics engine for games.
+## Acknowledgments
+
+This project was strongly inspired by modern physics engine design work, especially Box2D by Erin Catto.
