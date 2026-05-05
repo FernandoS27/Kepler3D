@@ -12,6 +12,7 @@ class PhysicalObject;
 
 class Shape {
 public:
+    virtual ~Shape() = default;
     virtual Vector3 support(const Vector3& direction) = 0;
 
     virtual real getVolume() = 0;

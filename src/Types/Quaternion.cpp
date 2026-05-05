@@ -3,8 +3,10 @@
 #include "Types/Quaternion.h"
 #include "Types/Vector4.h"
 
+#ifdef __GNUC__
 #pragma GCC push_options
 #pragma GCC optimize("-ftree-vectorize")
+#endif
 
 namespace Kepler3D {
 
@@ -121,12 +123,12 @@ void Quaternion::addScaledVector(const Vector3& vector, real scale) {
 Quaternion Quaternion::fromEulerAngles(real pitch, real roll, real yaw) {
     Quaternion q;
     // Abbreviations for the various angular functions
-    real cy = Math::Cos(yaw * 0.5);
-    real sy = Math::Sin(yaw * 0.5);
-    real cr = Math::Cos(roll * 0.5);
-    real sr = Math::Sin(roll * 0.5);
-    real cp = Math::Cos(pitch * 0.5);
-    real sp = Math::Sin(pitch * 0.5);
+    real cy = Math::Cos(yaw * 0.5f);
+    real sy = Math::Sin(yaw * 0.5f);
+    real cr = Math::Cos(roll * 0.5f);
+    real sr = Math::Sin(roll * 0.5f);
+    real cp = Math::Cos(pitch * 0.5f);
+    real sp = Math::Sin(pitch * 0.5f);
 
     q.base[3] = cy * cr * cp + sy * sr * sp;
     q.base[0] = cy * sr * cp - sy * cr * sp;
@@ -137,4 +139,6 @@ Quaternion Quaternion::fromEulerAngles(real pitch, real roll, real yaw) {
 
 } // namespace Kepler3D
 
+#ifdef __GNUC__
 #pragma GCC pop_options
+#endif

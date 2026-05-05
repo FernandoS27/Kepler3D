@@ -16,7 +16,7 @@ public:
     explicit Command(Engine* owner, uint32_t priority,
                      std::list<Requirement> reqs = {Requirement::None},
                      std::list<Requirement> subscriptions = {Requirement::None});
-    ~Command();
+    virtual ~Command();
 
     virtual void execute() = 0;
     bool ready();

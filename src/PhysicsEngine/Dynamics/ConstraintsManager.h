@@ -71,13 +71,13 @@ public:
     Constraint::Row* newRows(u32 amount) {
         if (rowsBlobPool.count(amount) > 0) {
             if (rowsBlobPool[amount].size() > 0) {
-                u32 i = rowsBlobPool[amount].size() - 1;
+                u32 i = static_cast<u32>(rowsBlobPool[amount].size() - 1);
                 Constraint::Row* result = &constraintRowsPool[rowsBlobPool[amount][i].index];
                 rowsBlobPool[amount].pop_back();
                 return result;
             }
         }
-        u32 s = constraintRowsPool.size();
+        u32 s = static_cast<u32>(constraintRowsPool.size());
         if (s + amount > constraintRowsPool.capacity())
             constraintRowsPool.reserve(s * 2);
         Constraint::Row r;

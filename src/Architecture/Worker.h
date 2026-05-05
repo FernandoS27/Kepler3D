@@ -16,7 +16,7 @@ class Worker {
 
 public:
     Worker(u32 genid, Scheduler* owner);
-    ~Worker() = default;
+    virtual ~Worker() = default;
     void queue(std::unique_ptr<Command> cmd);
     virtual void run();
     u32 getWorkload();

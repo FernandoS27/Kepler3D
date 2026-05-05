@@ -13,7 +13,7 @@ Cylinder::Cylinder(const Vector3& pivot, const Quaternion& rot, const Vector3& s
 
 Vector3 Cylinder::support(const Vector3& direction) {
     Vector3 v = inverseRotation.rotate(direction);
-    Vector3 v2 = Vector3(radius * v.x(), 0.5 * length * Math::Sign(v.y()), radius * v.z());
+    Vector3 v2 = Vector3(radius * v.x(), 0.5f * length * Math::Sign(v.y()), radius * v.z());
     return rotation.rotate(v2 * scale) + position;
 }
 

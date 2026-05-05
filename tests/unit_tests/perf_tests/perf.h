@@ -117,11 +117,6 @@ public:
     }
     void apply(Kepler3D::PhysicalObject* objects, Kepler3D::u32 numObjects) {
         for (Kepler3D::u32 i = 0; i < numObjects; i++) {
-            Kepler3D::Vector3 n = Kepler3D::Vector3(dis(gen), dis(gen), dis(gen));
-            n.normalize();
-            float f = (float)dis(gen);
-            Kepler3D::Vector3 v = objects[i].getLinearVelocity();
-            float c = 1.f - Kepler3D::Math::Min(v.length(), 1.25f);
             objects[i].setForces(objects[i].getForces() + Kepler3D::Vector3(0.f, 0.f, 10.f));
         }
     }
@@ -129,12 +124,12 @@ public:
 private:
     static std::random_device rd;  // Will be used to obtain a seed for the random number engine
     static std::mt19937 gen; // Standard mersenne_twister_engine seeded with rd()
-    static std::uniform_real_distribution<> dis;
+    static std::uniform_real_distribution<float> dis;
 };
 
 std::random_device Entropy::rd;  // Will be used to obtain a seed for the random number engine
 std::mt19937 Entropy::gen(Entropy::rd()); // Standard mersenne_twister_engine seeded with rd()
-std::uniform_real_distribution<> Entropy::dis(0.0, 1.0);
+std::uniform_real_distribution<float> Entropy::dis(0.0f, 1.0f);
 
 class Drag : public Kepler3D::Force {
 

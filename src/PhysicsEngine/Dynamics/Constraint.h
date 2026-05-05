@@ -30,7 +30,7 @@ public:
     };
 
     Constraint(PhysicalObject* objectA, PhysicalObject* objectB, u32 numRows);
-    ~Constraint();
+    virtual ~Constraint();
     Constraint(const Constraint& c) = default;
     PhysicalObject* objA;
     PhysicalObject* objB;

@@ -3,8 +3,10 @@
 #include <utility>
 #include "Types/Matrix44.h"
 
+#ifdef __GNUC__
 #pragma GCC push_options
 #pragma GCC optimize("-ftree-vectorize")
+#endif
 
 namespace Kepler3D {
 
@@ -301,7 +303,7 @@ bool Matrix44::inverse() {
     if (det == 0.f)
         return false;
 
-    const real invDet = 1.0 / det;
+    const real invDet = static_cast<real>(1.0) / det;
 
     for (u32 i = 0; i < 4; i++)
         for (u32 j = 0; j < 4; j++)
@@ -351,4 +353,6 @@ Matrix44 Matrix44::identity() {
 
 } // namespace Kepler3D
 
+#ifdef __GNUC__
 #pragma GCC pop_options
+#endif

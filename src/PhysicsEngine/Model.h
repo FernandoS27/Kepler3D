@@ -28,7 +28,7 @@ public:
 
     u32 insertPhysicalObject(u32 shapeId, u32 materialId, Transform& transform, bool isStatic) {
         u32 index = objectsIndex;
-        objectsMap[objectsIndex] = objects.size();
+        objectsMap[objectsIndex] = static_cast<s32>(objects.size());
         objectsIndex++;
         auto* m = getMaterial(materialId);
         auto* s = shapesManager.getShape(shapeId);
@@ -39,7 +39,7 @@ public:
 
     void deletePhysicalObject(u32 id) {
         objectsMap[id] = -1;
-        objectsMap[objects.size() - 1] = id;
+        objectsMap[static_cast<s32>(objects.size() - 1)] = id;
         objects.erase(static_cast<int>(id));
     }
 
@@ -49,7 +49,7 @@ public:
 
     u32 insertGlobalForce(Force* f) {
         u32 index = forcesIndex;
-        forcesMap[forcesIndex] = globalForces.size();
+        forcesMap[forcesIndex] = static_cast<s32>(globalForces.size());
         forcesIndex++;
         globalForces.push_back(f);
         return index;
@@ -57,7 +57,7 @@ public:
 
     void deleteGlobalForce(u32 id) {
         forcesMap[id] = -1;
-        forcesMap[globalForces.size() - 1] = id;
+        forcesMap[static_cast<s32>(globalForces.size() - 1)] = id;
         globalForces.erase(static_cast<int>(id));
     }
 
@@ -91,15 +91,15 @@ public:
     }
 
     u32 getGlobalForcesSize() {
-        return globalForces.size();
+        return static_cast<u32>(globalForces.size());
     }
 
     u32 getPhysicalObjectsSize() {
-        return objects.size();
+        return static_cast<u32>(objects.size());
     }
 
     u32 getMaterialsSize() {
-        return materials.size();
+        return static_cast<u32>(materials.size());
     }
 
     ConstraintsManager& accesConstraintsManager() {

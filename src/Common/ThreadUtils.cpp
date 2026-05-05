@@ -53,7 +53,7 @@ void IndexSpinLock::unlock(u32 index)
 }
 
 void IndexSpinLock::reserve(u32 size) {
-    u32 s = lcks.size();
+    u32 s = static_cast<u32>(lcks.size());
     if (size > s) {
         lcks.reserve(size);
         for(u32 index = s; index < size; index++) {

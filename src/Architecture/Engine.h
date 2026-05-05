@@ -8,6 +8,7 @@ namespace Kepler3D {
 class Engine {
 public:
     Engine(u32 cores = 0) : scheduler(cores), requirementSystem() {}
+    virtual ~Engine() = default;
 
     Scheduler* getScheduler() {
         return &scheduler;

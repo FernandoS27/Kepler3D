@@ -42,7 +42,7 @@ void Scheduler::kill() {
         try {
             if (threads[i]->joinable())
                 threads[i]->join();
-        } catch (const std::system_error& e) {}
+        } catch (const std::system_error&) {}
     workers.clear();
     threads.clear();
 }

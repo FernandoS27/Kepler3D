@@ -35,20 +35,20 @@ public:
         return damping;
     }
 
-    void setDensity(real density) {
-        this->density = density;
+    void setDensity(real value) {
+        density = value;
     }
 
-    void setFriction(real friction) {
-        this->friction = friction;
+    void setFriction(real value) {
+        friction = value;
     }
 
-    void setRestitution(real restitution) {
-        this->restitution = restitution;
+    void setRestitution(real value) {
+        restitution = value;
     }
 
-    void setDamping(real damping) {
-        this->damping = damping;
+    void setDamping(real value) {
+        damping = value;
     }
 };
 

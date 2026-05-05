@@ -15,7 +15,7 @@ private:
     }
 
     static void simplify(std::unordered_vector<std::pair<u32, u32>, 64>* checks) {
-        u32 size = checks->size();
+        u32 size = static_cast<u32>(checks->size());
         u32 jump = 0;
         std::pair<u32, u32> last = (*checks)[0];
         for (u32 i = 1; i < size; i++) {
@@ -56,8 +56,8 @@ public:
 
         model->manifolds.clear();
 
-        u32 workload = scheduler->dilluteWork(4, 0, checks->size());
-        u32 workpile = checks->size();
+        u32 workload = scheduler->dilluteWork(4, 0, static_cast<u32>(checks->size()));
+        u32 workpile = static_cast<u32>(checks->size());
         scheduler->queueDillute<CommandQueryNarrowcheck>(workload, workpile, engine, PhysicsEngine::MEDIUM_PRIORITY, model);
 
     }

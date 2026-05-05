@@ -8,7 +8,7 @@
 
 namespace Kepler3D {
 
-const real TOLERANCE = 0.00001;
+const real TOLERANCE = 0.00001f;
 const u32 MAX_ITERATIONS = 100;
 
 typedef struct MinkowskiSet {
@@ -88,7 +88,6 @@ bool MPRCollider::collide(PhysicalObject& s1, PhysicalObject& s2) {
     default:
         return true;
     }
-    return false;
 }
 
 bool MPRCollider::penetration(PhysicalObject& s1, PhysicalObject& s2, real& penetration,
@@ -120,7 +119,6 @@ bool MPRCollider::penetration(PhysicalObject& s1, PhysicalObject& s2, real& pene
         PenetrationVoid(penetration, direction, position);
         return false;
     }
-    return false;
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -305,13 +303,13 @@ static void PenetrationDeep(PhysicalObject& s1, PhysicalObject& s2, Portal& port
                             Vector3& direction, Vector3& position) {
     u32 iterations = 0;
     while (iterations < MAX_ITERATIONS) {
-        Vector3 direction = portal.direction();
+        Vector3 portalDir = portal.direction();
 
         MinkowskiSet candidate;
-        MinkowskiDifference(s1, s2, direction, candidate);
+        MinkowskiDifference(s1, s2, portalDir, candidate);
 
         Vector3 v43 = candidate.diff() - portal.points[3].diff();
-        if (v43.dot(direction) <= TOLERANCE)
+        if (v43.dot(portalDir) <= TOLERANCE)
             break;
 
         ExpandPortal(portal, candidate);

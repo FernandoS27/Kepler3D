@@ -1,6 +1,7 @@
 #pragma once
 
 #include <algorithm>
+#include <cmath>
 #include <limits>
 #include <float.h>
 #include <math.h>
@@ -67,13 +68,11 @@ KEPLER_INLINE real Sign(real value) {
 
 namespace Math {
 
-const real Pi = 3.1415926535;
-const real Epsilon = 0.00001;
+const real Pi = static_cast<real>(3.1415926535);
+const real Epsilon = static_cast<real>(0.00001);
 const real MaxReal = (KEPLER_PRECISSION == 1) ? FLT_MAX : DBL_MAX;
-const real PositiveInfinity = (KEPLER_PRECISSION == 1) ? std::numeric_limits<float>::infinity()
-                                                       : std::numeric_limits<double>::infinity();
-const real NegativeInfinity = (KEPLER_PRECISSION == 1) ? -std::numeric_limits<float>::infinity()
-                                                       : -std::numeric_limits<double>::infinity();
+const real PositiveInfinity = std::numeric_limits<real>::infinity();
+const real NegativeInfinity = -std::numeric_limits<real>::infinity();
 
 KEPLER_INLINE bool AreSimilar(real a, real b) {
     return fabs(a - b) <= ((fabs(a) < fabs(b) ? fabs(b) : fabs(a)) * Epsilon);

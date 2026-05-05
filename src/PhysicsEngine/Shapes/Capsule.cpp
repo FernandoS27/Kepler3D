@@ -13,7 +13,7 @@ Capsule::Capsule(const Vector3& pivot, const Quaternion& rot, const Vector3& scl
 
 Vector3 Capsule::support(const Vector3& direction) {
     Vector3 v = inverseRotation.rotate(direction);
-    Vector3 v2 = v * radius + Vector3(0.0f, 0.5 * length * Math::Sign(v.y()), 0.0f);
+    Vector3 v2 = v * radius + Vector3(0.0f, 0.5f * length * Math::Sign(v.y()), 0.0f);
     return rotation.rotate(v2 * scale) + position;
 }
 

@@ -2,8 +2,10 @@
 #include "Types/Quaternion.h"
 #include "Types/Vector4.h"
 
+#ifdef __GNUC__
 #pragma GCC push_options
 #pragma GCC optimize("-ftree-vectorize")
+#endif
 
 namespace Kepler3D {
 
@@ -198,4 +200,6 @@ std::ostream& operator<<(std::ostream& os, const Vector4& v) {
 
 } // namespace Kepler3D
 
+#ifdef __GNUC__
 #pragma GCC pop_options
+#endif
