@@ -57,4 +57,5 @@ CMakeSettings.json
 Thumbs.db
 
 [Bb]uild/
+out/
 doc-build/

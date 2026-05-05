@@ -36,9 +36,6 @@
 #include "shader.h"
 #include "sphere_figure.h"
 
-double time = 0.0;
-double oldTime = 0.0;
-
 // Function prototypes
 void mouse_callback(GLFWwindow* window, double xpos, double ypos);
 void scroll_callback(GLFWwindow* window, double xoffset, double yoffset);
